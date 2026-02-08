@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import {authApi} from "../apis/authApi"
 import { jwtDecode } from "jwt-decode";
+import toast from "react-hot-toast";
 
 export const AuthContext = createContext(null);
 
@@ -22,6 +23,7 @@ export const AuthProvider = ({children})=>{
                 localStorage.setItem("authToken", res.data.jwt);
             }
         }catch(err){
+            toast.error("Invalid email or password")
             console.error(err);
         }finally{
             setLoading(false);
@@ -41,7 +43,7 @@ export const AuthProvider = ({children})=>{
         try{
             const res = await authApi.register(credentials);
            
-            if(res.status === 200){
+            if(res.status === 201){
                 setUser("User 1");
                 localStorage.setItem("user", "User 1");
                 const decoded = jwtDecode(res.data.jwt);
@@ -49,6 +51,7 @@ export const AuthProvider = ({children})=>{
                 localStorage.setItem("authToken", res.data.jwt);
             }
         }catch(err){
+            toast.error("Registration failed");
             console.error(err);
         }finally{
             setLoading(false);
