@@ -20,13 +20,13 @@ const Register = () => {
         <form className='flex flex-col items-center gap-y-5' onSubmit={handleRegister} action="">
           <h2 className='text-xl mt-4 font-semibold'>Register</h2>
           <div className='w-100 mt-4'>
-            <input value={credentials.name} onChange={(e)=>setCredentials({...credentials,name:e.target.value})} placeholder='Enter your name' className='bg-white px-2 py-1 rounded w-full' type="name" id='name' />
+            <input required value={credentials.name} onChange={(e)=>setCredentials({...credentials,name:e.target.value})} placeholder='Enter your name' className='bg-white px-2 py-1 rounded w-full' type="name" id='name' />
           </div>
           <div className='w-100 mt-4'>
-            <input value={credentials.email} onChange={(e)=>setCredentials({...credentials, email:e.target.value})} placeholder='Enter your email' className='bg-white px-2 py-1 rounded w-full' type="email" id='email' />
+            <input required value={credentials.email} onChange={(e)=>setCredentials({...credentials, email:e.target.value})} placeholder='Enter your email' className='bg-white px-2 py-1 rounded w-full' type="email" id='email' />
           </div>
           <div className='w-100 mt-4'>
-            <input value={credentials.password} onChange={(e)=>setCredentials({...credentials, password:e.target.value})} placeholder='Enter your password' className='bg-white px-2 py-1 rouded w-full' type="password" id='password' />
+            <input required value={credentials.password} onChange={(e)=>setCredentials({...credentials, password:e.target.value})} placeholder='Enter your password' className='bg-white px-2 py-1 rouded w-full' type="password" id='password' />
           </div>
          <div className='w-100 mt-4'>
           <input className='px-3 py-2 bg-green-500 w-full font-semibold cursor-pointer rounded hover:bg-green-700' type="submit" value="Register" />
