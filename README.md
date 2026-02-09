@@ -28,5 +28,11 @@ This application consumes REST APIs from a Spring Boot backend to manage issues,
 
 ---
 
+## Default Credentials
 
+To simplify testing, a default user account is automatically created when the application starts.
+
+Email: sys@admin.com
+
+Password: sys12
 
